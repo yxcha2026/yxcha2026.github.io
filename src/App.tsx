@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const TARGET_DOMAIN = 'https://h5.uccha.cn'
+const TARGET_DOMAIN = 'https://yxc.scyunshi.com'
 
 function SearchIcon({ className }: { className?: string }) {
   return (
