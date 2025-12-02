@@ -104,7 +104,7 @@ export default function App() {
 
       {showOverlay && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/90 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/30 backdrop-blur-sm"
           onClick={() => setShowOverlay(false)}
         >
           <img src="/wx_alert.png" alt="请在浏览器打开" className="max-w-full max-h-full object-contain" />
