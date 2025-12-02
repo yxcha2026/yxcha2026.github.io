@@ -22,17 +22,12 @@ function AlertIcon({ className }: { className?: string }) {
 }
 
 export default function App() {
-  const [showOverlay, setShowOverlay] = useState(false)
-
   const isWeixin = /MicroMessenger/i.test(window.navigator.userAgent)
+  const [showOverlay] = useState(isWeixin)
 
   const handleClick = () => {
-    if (isWeixin) {
-      setShowOverlay(true)
-    } else {
-      const { pathname, search } = window.location
-      window.location.href = `${TARGET_DOMAIN}${pathname}${search}`
-    }
+    const { pathname, search } = window.location
+    window.location.href = `${TARGET_DOMAIN}${pathname}${search}`
   }
 
   return (
@@ -103,10 +98,7 @@ export default function App() {
       </div>
 
       {showOverlay && (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black/65"
-          onClick={() => setShowOverlay(false)}
-        >
+        <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/65">
           <img src="/wx_alert.png" alt="请在浏览器打开" className="max-w-full max-h-full object-contain" />
         </div>
       )}
