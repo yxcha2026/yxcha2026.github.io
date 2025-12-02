@@ -17,7 +17,13 @@ function ShieldIcon({ className }: { className?: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path d="M9 12L11 14L15 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M9 12L11 14L15 10"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   )
 }
@@ -45,19 +51,17 @@ function SearchIcon({ className }: { className?: string }) {
 }
 
 export default function App() {
-  const isWeixin = /MicroMessenger/i.test(window.navigator.userAgent)
   const [copied, setCopied] = useState(false)
+  const [showOverlay, setShowOverlay] = useState(false)
 
-  if (isWeixin) {
-    return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <img src="/wx_alert.png" alt="" className="w-full max-w-md" />
-      </div>
-    )
-  }
+  const isWeixin = /MicroMessenger/i.test(window.navigator.userAgent)
 
   const handleClick = () => {
-    window.location.href = REPORT_URL
+    if (isWeixin) {
+      setShowOverlay(true)
+    } else {
+      window.location.href = REPORT_URL
+    }
   }
 
   const handleCopyLink = async () => {
@@ -146,6 +150,15 @@ export default function App() {
           <p className="text-xs text-slate-400">© 2025 风控报告服务平台</p>
         </footer>
       </div>
+
+      {showOverlay && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65"
+          onClick={() => setShowOverlay(false)}
+        >
+          <img src="/wx_alert.png" alt="" className="max-w-full max-h-full object-contain" />
+        </div>
+      )}
 
       <style>{`
         @keyframes fade-in {
