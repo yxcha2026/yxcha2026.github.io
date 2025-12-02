@@ -46,30 +46,26 @@ export default function App() {
           >
             <div className="p-6">
               <div className="flex items-center justify-between mb-6">
-                <h1 className="text-lg font-bold text-[#0F172A] tracking-tight">风险评估报告</h1>
-                <div className="flex items-center gap-1.5 px-2 py-1 bg-emerald-50 rounded text-xs font-medium text-emerald-700">
+                <h1 className="text-lg font-bold text-slate-800 tracking-tight">风险评估报告</h1>
+                <div className="flex items-center gap-1.5 px-2 py-1 bg-emerald-50 rounded text-xs font-medium text-emerald-700 border border-emerald-100/50">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                   <span>服务正常</span>
                 </div>
               </div>
 
               <div className="space-y-4">
-                <div className="p-4 bg-slate-50 rounded-lg border border-slate-100">
-                  <h3 className="text-sm font-semibold text-[#0F172A] mb-2 flex items-center gap-2">
-                    <span className="w-1 h-4 bg-[#0F172A] rounded-full" />
-                    服务内容
-                  </h3>
+                <div className="p-4 bg-slate-50/50 rounded-lg border border-slate-100">
                   <p className="text-sm text-slate-600 leading-relaxed text-justify">
                     在合法授权前提下，为机构客户提供
-                    <span className="font-semibold text-[#0F172A]">风险评估与决策辅助</span>
+                    <span className="font-semibold text-slate-800 mx-0.5">风险评估与决策辅助</span>
                     数据服务。通过多维度数据分析，助力机构快速了解用户风险状况。
                   </p>
                 </div>
 
-                <div className="flex gap-3 text-xs text-slate-500 leading-relaxed">
+                <div className="flex gap-3 text-xs text-slate-500 leading-relaxed pl-1">
                   <AlertIcon className="w-4 h-4 text-slate-400 flex-shrink-0 mt-0.5" />
                   <p>
-                    本报告<span className="text-slate-700 font-medium">非央行征信报告</span>
+                    本报告<span className="text-slate-700 font-medium mx-0.5">非央行征信报告</span>
                     ，仅供风控参考。我们不提供任何放贷、催收等金融服务。
                   </p>
                 </div>
@@ -80,9 +76,9 @@ export default function App() {
             <div className="px-6 py-5 bg-slate-50 border-t border-slate-100">
               <button
                 onClick={handleClick}
-                className="group w-full py-3.5 px-4 bg-[#0F172A] hover:bg-[#1E293B] text-white text-sm font-semibold rounded-lg shadow-sm hover:shadow active:translate-y-px transition-all duration-200 flex items-center justify-center gap-2.5"
+                className="group w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm shadow-blue-200 hover:shadow-md hover:shadow-blue-200 active:translate-y-px transition-all duration-200 flex items-center justify-center gap-2.5"
               >
-                <SearchIcon className="w-4 h-4 text-slate-300 group-hover:text-white transition-colors" />
+                <SearchIcon className="w-4 h-4 text-blue-100 group-hover:text-white transition-colors" />
                 <span>立即查询报告</span>
               </button>
               <p className="mt-3 text-[10px] text-center text-slate-400">点击按钮将跳转至安全查询通道</p>
@@ -99,7 +95,7 @@ export default function App() {
 
       {showOverlay && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#0F172A]/90 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/90 backdrop-blur-sm"
           onClick={() => setShowOverlay(false)}
         >
           <img src="/wx_alert.png" alt="请在浏览器打开" className="max-w-full max-h-full object-contain" />
