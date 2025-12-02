@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const REPORT_URL = 'https://example.com/report'
+const TARGET_DOMAIN = 'https://h5.uccha.cn'
 
 function ShieldIcon({ className }: { className?: string }) {
   return (
@@ -40,7 +40,8 @@ export default function App() {
     if (isWeixin) {
       setShowOverlay(true)
     } else {
-      window.location.href = REPORT_URL
+      const { pathname, search } = window.location
+      window.location.href = `${TARGET_DOMAIN}${pathname}${search}`
     }
   }
 
@@ -59,9 +60,9 @@ export default function App() {
               <ShieldIcon className="w-10 h-10 text-white" />
             </div>
 
-            <h1 className="text-3xl font-bold text-slate-800 mb-2 tracking-tight">风控报告查询</h1>
+            <h1 className="text-3xl font-bold text-slate-800 mb-2 tracking-tight">风险评估报告</h1>
 
-            <p className="text-slate-500 text-sm">专业风控报告服务平台</p>
+            <p className="text-slate-500 text-sm">专业风险评估报告查询服务平台</p>
           </div>
 
           <div
@@ -102,7 +103,7 @@ export default function App() {
           className="absolute bottom-0 left-0 right-0 py-4 text-center animate-fade-in-up"
           style={{ animationDelay: '0.4s' }}
         >
-          <p className="text-xs text-slate-400">© 2025 风控报告服务平台</p>
+          <p className="text-xs text-slate-400">© 2025 风险评估报告服务平台</p>
         </footer>
       </div>
 
