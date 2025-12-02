@@ -17,26 +17,7 @@ function ShieldIcon({ className }: { className?: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path
-        d="M9 12L11 14L15 10"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
-function CopyIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" strokeWidth="1.5" />
-      <path
-        d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
+      <path d="M9 12L11 14L15 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -51,7 +32,6 @@ function SearchIcon({ className }: { className?: string }) {
 }
 
 export default function App() {
-  const [copied, setCopied] = useState(false)
   const [showOverlay, setShowOverlay] = useState(false)
 
   const isWeixin = /MicroMessenger/i.test(window.navigator.userAgent)
@@ -61,23 +41,6 @@ export default function App() {
       setShowOverlay(true)
     } else {
       window.location.href = REPORT_URL
-    }
-  }
-
-  const handleCopyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(REPORT_URL)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
-    } catch {
-      const input = document.createElement('input')
-      input.value = REPORT_URL
-      document.body.appendChild(input)
-      input.select()
-      document.execCommand('copy')
-      document.body.removeChild(input)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
     }
   }
 
@@ -108,7 +71,7 @@ export default function App() {
             <div className="space-y-4 text-sm text-slate-600 leading-relaxed">
               <p>
                 在合法授权前提下，为机构客户提供<span className="font-medium text-slate-800">风险评估与决策辅助</span>
-                数据服务。
+                数据服务。通过多维度数据分析，助力机构快速了解用户风险状况，提升风控效率与决策准确性。
               </p>
               <div className="flex items-start gap-3 p-3 bg-amber-50 rounded-xl border border-amber-100">
                 <span className="text-lg">⚠️</span>
@@ -120,21 +83,13 @@ export default function App() {
             </div>
           </div>
 
-          <div className="space-y-3 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+          <div className="animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
             <button
               onClick={handleClick}
               className="w-full py-4 px-6 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-medium rounded-2xl shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2"
             >
               <SearchIcon className="w-5 h-5" />
               <span>查询报告</span>
-            </button>
-
-            <button
-              onClick={handleCopyLink}
-              className="w-full py-3.5 px-6 bg-white text-slate-600 font-medium rounded-2xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 active:bg-slate-100 transition-all duration-200 flex items-center justify-center gap-2"
-            >
-              <CopyIcon className="w-4 h-4" />
-              <span>{copied ? '已复制链接' : '复制链接'}</span>
             </button>
           </div>
 
