@@ -83,7 +83,7 @@ export default function App() {
                 className="group w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm shadow-blue-200 hover:shadow-md hover:shadow-blue-200 active:translate-y-px transition-all duration-200 flex items-center justify-center gap-2.5"
               >
                 <SearchIcon className="w-4 h-4 text-blue-100 group-hover:text-white transition-colors" />
-                <span>立即查询报告</span>
+                <span>点击继续</span>
               </button>
               <p className="mt-3 text-[10px] text-center text-slate-400">点击按钮将跳转至安全查询通道</p>
             </div>
