@@ -15,7 +15,6 @@
 - TypeScript
 - Tailwind CSS 4
 - Vite 6
-- Cloudflare Workers
 
 ## 运行逻辑
 
@@ -58,27 +57,6 @@ npm run build
 npm run preview
 ```
 
-## 部署到 Cloudflare Workers
-
-### 前置条件
-
-1. 安装 [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/)
-2. 登录 Cloudflare 账户：
-
-```bash
-npx wrangler login
-```
-
-### 部署命令
-
-```bash
-npm run deploy
-```
-
-### 自定义域名
-
-部署完成后，可在 Cloudflare Dashboard 中为 Worker 绑定自定义域名。
-
 ## 项目结构
 
 ```
@@ -93,20 +71,18 @@ npm run deploy
 ├── index.html            # HTML 模板
 ├── package.json          # 依赖配置
 ├── tsconfig.json         # TypeScript 配置
-├── vite.config.ts        # Vite 配置
-└── wrangler.jsonc        # Cloudflare Workers 配置
+└── vite.config.ts        # Vite 配置
 ```
 
-## Cloudflare 配置说明
+## 部署
 
-`wrangler.jsonc` 关键配置：
+构建后将 `dist` 目录部署至静态服务器或 CDN 即可。
 
-| 配置项 | 说明 |
-|--------|------|
-| `name` | Worker 名称，用于生成 `*.workers.dev` 子域名 |
-| `assets.directory` | 静态资源目录，指向 Vite 构建输出 |
-| `assets.not_found_handling` | 设为 `single-page-application` 以支持 SPA 路由 |
+```bash
+npm run build
+```
 
 ## License
 
 MIT
+
