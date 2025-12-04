@@ -2,11 +2,11 @@ import { useState } from 'react'
 
 const TARGET_DOMAIN = 'https://yxc.scyunshi.com'
 
-function SearchIcon({ className }: { className?: string }) {
+function ArrowRightIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M21 21L16.65 16.65" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M5 12H19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12 5L19 12L12 19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -82,7 +82,7 @@ export default function App() {
                 onClick={handleClick}
                 className="group w-full py-3.5 px-4 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-lg shadow-sm shadow-blue-200 hover:shadow-md hover:shadow-blue-200 active:translate-y-px transition-all duration-200 flex items-center justify-center gap-2.5"
               >
-                <SearchIcon className="w-4 h-4 text-blue-100 group-hover:text-white transition-colors" />
+                <ArrowRightIcon className="w-5 h-5 text-blue-100 group-hover:text-white transition-colors" />
                 <span>点击继续</span>
               </button>
               <p className="mt-3 text-[10px] text-center text-slate-400">点击按钮将跳转至安全查询通道</p>
