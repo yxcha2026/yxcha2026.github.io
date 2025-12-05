@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const TARGET_DOMAIN = 'https://yxc.scyunshi.com'
+const TARGET_DOMAIN = 'https://h5.scyunshi.com'
 
 function ArrowRightIcon({ className }: { className?: string }) {
   return (
