@@ -98,7 +98,7 @@ export default function App() {
       </div>
 
       {showOverlay && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/65">
+        <div className="fixed inset-0 z-50 flex items-start justify-center bg-black">
           <img src="/wx_alert.png" alt="请在浏览器打开" className="max-w-full max-h-full object-contain" />
         </div>
       )}
