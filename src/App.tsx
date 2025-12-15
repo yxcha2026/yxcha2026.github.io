@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const TARGET_DOMAIN = 'https://yuexiangcha.com'
+const TARGET_DOMAIN = 'https://yxc.scyunshi.com'
 
 export default function App() {
   const isWeixin = /MicroMessenger/i.test(window.navigator.userAgent)
