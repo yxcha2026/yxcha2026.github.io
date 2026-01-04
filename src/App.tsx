@@ -4,11 +4,10 @@ const TARGET_DOMAIN = 'https://yxc.scyunshi.com'
 
 export default function App() {
   const isWeixin = /MicroMessenger/i.test(window.navigator.userAgent)
-  const isEnvAlipay = /AlipayClient/i.test(window.navigator.userAgent)
-  const [showOverlay] = useState(isWeixin || isEnvAlipay)
+  const [showOverlay] = useState(isWeixin)
   const [isRedirecting, setIsRedirecting] = useState(false)
   useEffect(() => {
-    if (!isWeixin && !isEnvAlipay) {
+    if (!isWeixin) {
       setIsRedirecting(true)
       const timer = setTimeout(() => {
         const { pathname, search } = window.location
@@ -17,7 +16,7 @@ export default function App() {
 
       return () => clearTimeout(timer)
     }
-  }, [isWeixin, isEnvAlipay])
+  }, [isWeixin])
 
   return (
     <div>
