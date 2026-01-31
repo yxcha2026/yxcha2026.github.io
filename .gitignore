@@ -40,7 +40,3 @@ coverage
 
 # Vite
 *.local
-
-# Cloudflare
-.wrangler
-
