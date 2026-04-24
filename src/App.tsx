@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { stripBasePath } from './pagesPath'
 
 const TARGET_DOMAIN = 'https://yuexiangcha.com'
+const WEIXIN_GUIDE_IMAGE = `${import.meta.env.BASE_URL}weixin.png`
 
 export default function App() {
   const isWeixin = /MicroMessenger/i.test(window.navigator.userAgent)
@@ -12,7 +14,8 @@ export default function App() {
       setIsRedirecting(true)
       const timer = setTimeout(() => {
         const { pathname, search } = window.location
-        window.location.href = `${TARGET_DOMAIN}${pathname}${search}`
+        const redirectPath = stripBasePath(pathname, import.meta.env.BASE_URL)
+        window.location.href = `${TARGET_DOMAIN}${redirectPath}${search}`
       }, 800)
 
       return () => clearTimeout(timer)
@@ -33,7 +36,7 @@ export default function App() {
           className="fixed inset-0 z-50"
           style={{
             height: '100vh',
-            background: 'url(/weixin.png) no-repeat center top/contain',
+            background: `url(${WEIXIN_GUIDE_IMAGE}) no-repeat center top/contain`,
           }}
         />
       )}
